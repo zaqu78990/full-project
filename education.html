@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Образовательный Модуль | TalentSphere Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+:root {
+    --color-bg-main: #E0E5EC; 
+    --color-text-primary: #333333;
+    --color-text-secondary: #666666;
+    --color-accent-primary: #5973e6; 
+    --color-shadow-light: #ffffff;
+    --color-shadow-dark: #a3b1c6; 
+    --color-success: #2ECC71;
+    --color-warning: #F1C40F;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body.neumorphism-theme {
+    background-color: var(--color-bg-main);
+    color: var(--color-text-primary);
+    font-family: var(--font-family);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.neumo-card {
+    background: var(--color-bg-main);
+    border-radius: 12px;
+    box-shadow: 
+        9px 9px 16px var(--color-shadow-dark), 
+        -9px -9px 16px var(--color-shadow-light);
+    padding: 25px;
+    transition: all 0.3s ease-in-out;
+}
+
+.neumo-card:active {
+    box-shadow: 
+        inset 6px 6px 10px var(--color-shadow-dark), 
+        inset -6px -6px 10px var(--color-shadow-light);
+}
+
+
+.logo {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--color-accent-primary);
+    margin-bottom: 40px;
+}
+
+.nav-item {
+    display: block;
+    color: var(--color-text-secondary);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 50%; 
+    font-size: 18px;
+    box-shadow: 6px 6px 12px var(--color-shadow-dark), -6px -6px 12px var(--color-shadow-light);
+    transition: all 0.3s ease-in-out;
+}
+.nav-item:hover {
+    color: var(--color-accent-primary);
+    box-shadow: 10px 10px 20px var(--color-shadow-dark), -10px -10px 20px var(--color-shadow-light);
+    transform: translateY(-2px);
+}
+.nav-item.active {
+    box-shadow: 
+        inset 5px 5px 8px var(--color-shadow-dark), 
+        inset -5px -5px 8px var(--color-shadow-light);
+    color: var(--color-accent-primary);
+}
+
+.settings-icon {
+    margin-top: auto;
+    color: var(--color-text-secondary);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.academy-layout {
+            display: flex; 
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 80px;
+            background: var(--color-bg-main);
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-right: 1px solid var(--color-shadow-dark);
+        }
+/* Основной Контент */
+.content {
+    flex-grow: 1;
+    padding: 40px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+.header-title {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.search-bar {
+    display: flex;
+    width: 350px;
+}
+
+.search-bar input {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: none;
+    background: var(--color-bg-main);
+    border-radius: 8px 0 0 8px;
+    color: var(--color-text-primary);
+    font-size: 15px;
+    outline: none;
+    /* Эффект вдавленного поля */
+    box-shadow: 
+        inset 3px 3px 6px var(--color-shadow-dark), 
+        inset -3px -3px 6px var(--color-shadow-light);
+}
+
+.search-bar button {
+    background-color: var(--color-accent-primary);
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    /* Кнопка как часть неоморфизма */
+    box-shadow: 3px 3px 6px var(--color-shadow-dark), -3px -3px 6px var(--color-shadow-light);
+}
+.search-bar button:hover {
+    background-color: #4a65cc;
+}
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 25px;
+    color: var(--color-text-primary);
+}
+
+/* Секция Прогресса */
+.progress-section {
+    margin-bottom: 40px;
+}
+
+.progress-card {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 30px;
+    background-color: #f0f3f8; /* Более светлый фон для выделения */
+}
+
+.progress-info {
+    max-width: 60%;
+}
+.progress-info h2 {
+    color: var(--color-accent-primary);
+    margin-bottom: 10px;
+}
+.stats-text {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: var(--color-text-secondary);
+}
+.stat-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+.stat-item i {
+    color: var(--color-accent-primary);
+    margin-right: 10px;
+}
+
+/* Анимация Прогресс-Кольца (SVG) */
+.progress-ring-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+}
+
+.progress-ring {
+    transform: rotate(-90deg); /* Начинаем сверху */
+}
+
+.ring-background {
+    fill: none;
+    stroke: var(--color-shadow-dark); /* Цвет фона кольца */
+    stroke-width: 10;
+    opacity: 0.3;
+}
+
+.ring-progress {
+    fill: none;
+    stroke: var(--color-accent-primary);
+    stroke-width: 10;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s ease-in-out; /* Плавная анимация прогресса */
+    /* Длина окружности (2 * π * r) = 2 * 3.14159 * 70 ≈ 439.82. Мы используем 440 */
+    stroke-dasharray: 440; 
+    /* 75% прогресса = 440 * (1 - 0.75) = 110. Мы используем 109.95 в HTML */
+}
+
+.progress-percent {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--color-accent-primary);
+}
+
+
+/* Секция Активного Курса */
+.active-course-card {
+    display: flex;
+    align-items: center;
+    background-color: #f0f3f8;
+    margin-bottom: 40px;
+    /* Стиль для hover */
+    cursor: pointer;
+}
+.active-course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 12px 12px 20px var(--color-shadow-dark), -12px -12px 20px var(--color-shadow-light);
+}
+
+.course-thumb {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    margin-right: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    color: white;
+    background: linear-gradient(145deg, #FF6B6B, #EE5253); /* Яркий градиент */
+    /* Вдавленный эффект для иконки */
+    box-shadow: inset 4px 4px 8px rgba(0,0,0,0.2), inset -4px -4px 8px rgba(255,255,255,0.2);
+}
+
+.course-details {
+    flex-grow: 1;
+}
+.course-details h3 {
+    margin-bottom: 5px;
+    color: var(--color-text-primary);
+}
+.course-details p {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    margin-bottom: 15px;
+}
+
+.progress-bar-wrap {
+    height: 8px;
+    background: var(--color-shadow-dark);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 5px;
+    /* Вдавленная рамка прогресса */
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+}
+.progress-bar {
+    height: 100%;
+    background-color: var(--color-success);
+    transition: width 1s ease-in-out; /* Плавное заполнение */
+}
+.progress-text {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--color-success);
+}
+
+.resume-button {
+    background-color: var(--color-accent-primary);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 4px 4px 8px var(--color-shadow-dark);
+    transition: all 0.2s;
+}
+.resume-button:hover {
+    background-color: #4a65cc;
+}
+.resume-button:active {
+    /* Эффект нажатой кнопки */
+    box-shadow: inset 4px 4px 8px var(--color-shadow-dark), inset -4px -4px 8px var(--color-shadow-light);
+}
+
+
+/* Секция Рекомендованных Курсов */
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.course-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 200px;
+    cursor: pointer;
+}
+.course-card:hover {
+    box-shadow: 12px 12px 20px var(--color-shadow-dark), -12px -12px 20px var(--color-shadow-light);
+    transform: translateY(-3px);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.card-header i {
+    font-size: 24px;
+    color: var(--color-accent-primary);
+}
+.card-header h4 {
+    flex-grow: 1;
+    margin-left: 10px;
+    font-size: 18px;
+}
+
+.difficulty {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+.difficulty.easy {
+    background-color: #D4EDDA;
+    color: #155724;
+}
+.difficulty.medium {
+    background-color: #FFF3CD;
+    color: #856404;
+}
+.difficulty.hard {
+    background-color: #F8D7DA;
+    color: #721C24;
+}
+
+.course-card p {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-shadow-dark);
+}
+.lessons-count {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+}
+.enroll-button {
+    background-color: var(--color-success);
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 3px 3px 6px var(--color-shadow-dark);
+}
+.enroll-button:active {
+    box-shadow: inset 3px 3px 6px var(--color-shadow-dark), inset -3px -3px 6px var(--color-shadow-light);
+}
+
+
+/* Модальное окно (Видео-плеер) */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content.neumo-card {
+    background-color: var(--color-bg-main);
+    margin: 5% auto;
+    padding: 30px;
+    width: 700px;
+    max-width: 90%;
+    box-shadow: 15px 15px 30px var(--color-shadow-dark), -15px -15px 30px var(--color-shadow-light);
+}
+
+.video-player {
+    background-color: #2c2c2c;
+    height: 350px;
+    border-radius: 8px;
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.video-placeholder {
+    text-align: center;
+    opacity: 0.7;
+}
+.video-placeholder i {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.lesson-description {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.complete-lesson-button {
+    width: 100%;
+    background-color: var(--color-success);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 4px 4px 8px var(--color-shadow-dark);
+}
+.complete-lesson-button:active {
+    box-shadow: inset 4px 4px 8px var(--color-shadow-dark), inset -4px -4px 8px var(--color-shadow-light);
+}
+
+.academy-layout {
+    display: flex; 
+    min-height: 100vh;
+}
+
+
+/* Анимации Входа */
+@keyframes slideInUp {
+    0% { opacity: 0; transform: translateY(50px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+.animate-in-up { animation: slideInUp 0.8s ease-out; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+    </style>
+</head>
+<body class="neumorphism-theme">
+
+    <div class="academy-layout">
+        <aside class="sidebar">
+            <div class="logo">Academy</div>
+            <nav>
+                <a href="index.html" class="nav-item"><i class="fas fa-home"></i></a>
+                <a href="marketplace.html" class="nav-item"><i class="fas fa-briefcase"></i></a>
+                <a href="dashboard.html" class="nav-item"><i class="fas fa-user-circle"></i></a>
+                <a href="education.html" class="nav-item active"><i class="fas fa-graduation-cap"></i></a>
+                <a href="wallet.html" class="nav-item"><i class="fas fa-wallet"></i></a>
+                <a href="messages.html" class="nav-item"><i class="fas fa-comments"></i>  <span class="badge">3</span></a>
+            </nav>
+            <div class="settings-icon">
+                <i class="fas fa-cog"></i>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="header">
+                <h1 class="header-title">📚 TalentSphere Academy</h1>
+                <div class="search-bar">
+                    <input type="text" placeholder="Искать курсы, уроки, темы...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+            </header>
+            
+            <section class="progress-section">
+                <div class="neumo-card progress-card animate-in-up">
+                    <div class="progress-info">
+                        <h2>Мой Прогресс в Обучении</h2>
+                        <p class="stats-text">Вы выполнили **75%** заданий по активным курсам.</p>
+                        <div class="stat-item">
+                            <i class="fas fa-certificate"></i>
+                            <span>Сертификатов: </span><strong>2</strong>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-book"></i>
+                            <span>Активных курсов: </span><strong>3</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-ring-container">
+                        <svg class="progress-ring" width="150" height="150">
+                            <circle class="ring-background" cx="75" cy="75" r="70"></circle>
+                            <circle class="ring-progress" cx="75" cy="75" r="70" style="stroke-dashoffset: 109.95;"></circle>
+                        </svg>
+                        <div class="progress-percent">75%</div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="active-course-section">
+                <h2 class="section-title">Продолжить Обучение</h2>
+                <div class="neumo-card active-course-card animate-in-up delay-1">
+                    <div class="course-thumb">
+                        <i class="fab fa-figma"></i>
+                    </div>
+                    <div class="course-details">
+                        <h3>Figma: От Прототипа до Дизайна</h3>
+                        <p>Модуль 3: Создание интерактивных прототипов и UI-китов.</p>
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar" style="width: 55%;"></div>
+                        </div>
+                        <p class="progress-text">Пройдено: **55%** | **Урок 7** из 12</p>
+                    </div>
+                    <button class="resume-button"><i class="fas fa-play"></i> Продолжить</button>
+                </div>
+            </section>
+            
+            <section class="recommended-courses-section">
+                <h2 class="section-title">🔥 Рекомендуемые Курсы</h2>
+                <div class="course-grid">
+                    
+                    <div class="neumo-card course-card animate-in-up delay-2">
+                        <div class="card-header">
+                            <i class="fas fa-robot"></i>
+                            <h4>AI & Prompt Engineering</h4>
+                            <span class="difficulty easy">Easy</span>
+                        </div>
+                        <p>Освойте искусство создания эффективных промтов для NeuroSync AI.</p>
+                        <div class="card-footer">
+                            <span class="lessons-count">8 уроков</span>
+                            <button class="enroll-button">Начать</button>
+                        </div>
+                    </div>
+                    
+                    <div class="neumo-card course-card animate-in-up delay-3">
+                        <div class="card-header">
+                            <i class="fas fa-code"></i>
+                            <h4>Full-Stack Development (MERN)</h4>
+                            <span class="difficulty medium">Medium</span>
+                        </div>
+                        <p>Построение современных веб-приложений с использованием MERN стека.</p>
+                        <div class="card-footer">
+                            <span class="lessons-count">15 уроков</span>
+                            <button class="enroll-button">Записаться</button>
+                        </div>
+                    </div>
+
+                    <div class="neumo-card course-card animate-in-up delay-4">
+                        <div class="card-header">
+                            <i class="fas fa-dollar-sign"></i>
+                            <h4>Financial Freelance Mgmt</h4>
+                            <span class="difficulty hard">Hard</span>
+                        </div>
+                        <p>Управление финансами, налоги и международные платежи для фрилансеров.</p>
+                        <div class="card-footer">
+                            <span class="lessons-count">10 уроков</span>
+                            <button class="enroll-button">Записаться</button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="video-modal" class="modal">
+        <div class="modal-content neumo-card">
+            <span class="close-button" onclick="closeModal('video-modal')">&times;</span>
+            <h2>Урок 7: Интерактивные прототипы</h2>
+            <div class="video-player">
+                <div class="video-placeholder">
+                    <i class="fas fa-video"></i>
+                    <p>Имитация видео-плеера (Урок Figma)</p>
+                </div>
+            </div>
+            <p class="lesson-description">Пройдите тест после просмотра, чтобы зафиксировать прогресс.</p>
+            <button class="complete-lesson-button" onclick="markLessonComplete()">Завершить Урок</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    // 1. Инициализация навигации (для статического файла)
+    const navItems = document.querySelectorAll('.sidebar .nav-item');
+    navItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            console.log(`Навигация нажата.`);
+            navItems.forEach(nav => nav.classList.remove('active'));
+            item.classList.add('active');
+        });
+    });
+
+    // 2. Функционал модального окна (Видео-плеер)
+    window.showModal = function(id) {
+        document.getElementById(id).style.display = 'block';
+    }
+
+    window.closeModal = function(id) {
+        document.getElementById(id).style.display = 'none';
+    }
+    
+    // Закрытие модальных окон по клику вне их
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) {
+            event.target.style.display = 'none';
+        }
+    }
+
+    // Обработчик кнопки "Продолжить" для открытия модального окна
+    const resumeButton = document.querySelector('.resume-button');
+    if (resumeButton) {
+        resumeButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            showModal('video-modal');
+        });
+    }
+
+    // 3. Функционал "Завершить Урок"
+    window.markLessonComplete = function() {
+        alert('🎉 Урок завершен! Ваш прогресс обновлен. Перенаправление на следующий урок.');
+        closeModal('video-modal');
+        // В реальном приложении: отправка данных на сервер, обновление прогресс-кольца
+        // Имитация обновления прогресса:
+        const ringProgress = document.querySelector('.ring-progress');
+        ringProgress.style.strokeDashoffset = '80'; // 82% прогресса (440 * (1 - 0.82) = 79.2)
+        document.querySelector('.progress-percent').textContent = '82%';
+    }
+
+    // 4. Функционал записи на курс
+    document.querySelectorAll('.enroll-button').forEach(button => {
+        button.addEventListener('click', (e) => {
+            e.preventDefault();
+            const courseTitle = e.target.closest('.course-card').querySelector('h4').textContent;
+            alert(`✅ Вы успешно записались на курс: "${courseTitle}"! Он добавлен в ваш активный список.`);
+            e.target.textContent = 'В процессе';
+            e.target.classList.add('active-enroll');
+            e.target.disabled = true;
+        });
+    });
+
+    // 5. Инициализация анимации кольца прогресса (запуск после загрузки)
+    function initializeProgressRing(percent) {
+        const ring = document.querySelector('.ring-progress');
+        const circumference = 440; // Длина окружности для r=70
+        const offset = circumference - (percent / 100) * circumference;
+        ring.style.strokeDashoffset = offset;
+        document.querySelector('.progress-percent').textContent = `${percent}%`;
+    }
+
+    // Инициализация с текущим значением (75%)
+    initializeProgressRing(75);
+});
+    </script>
+</body>
+</html>

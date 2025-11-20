@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сообщения | TalentSphere Chat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<style>
+    /* Переменные для Green Minimal Dark */
+:root {
+    --color-bg-deep: #1A1A1A; /* Глубокий темный фон */
+    --color-bg-panel: #262626; /* Фон панелей */
+    --color-text-light: #F0F0F0;
+    --color-text-secondary: #B0B0B0;
+    --color-accent-primary: #00D1A3; /* ЯРКО-ЗЕЛЕНЫЙ акцент (для выделения/hover) */
+    --color-status-online: #00D1A3; /* Ярко-зеленый (для активности) */
+    --color-msg-sent: #00D1A3; /* ЯРКО-ЗЕЛЕНЫЙ для отправленных сообщений */
+    --color-msg-received: #353535; /* Темно-серый для полученных сообщений */
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Общие Стили */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body.dark-minimal-theme {
+    background-color: var(--color-bg-deep);
+    color: var(--color-text-light);
+    font-family: var(--font-family);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Структура макета */
+.chat-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- САЙДБАР --- */
+.sidebar {
+    width: 90px; 
+    background: var(--color-bg-panel);
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-right: 1px solid #333;
+    transition: width 0.3s ease;
+}
+.logo { 
+    color: var(--color-accent-primary); 
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+nav {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+    flex-grow: 1;
+}
+.nav-item { 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-text-secondary);
+    width: 70%;
+    height: 50px; 
+    margin: 8px 0;
+    font-size: 20px; 
+    transition: color 0.2s, background-color 0.2s;
+    border-radius: 12px;
+    position: relative;
+    text-decoration: none;
+}
+.nav-item:hover { 
+    color: var(--color-text-light);
+    background-color: #333;
+}
+.nav-item.active {
+    color: var(--color-accent-primary); 
+    background-color: #333;
+    box-shadow: 0 0 10px rgba(0, 209, 163, 0.3); 
+}
+.badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background-color: #FF5252; 
+    color: white;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 50%;
+    font-weight: bold;
+}
+.settings-icon { 
+    color: var(--color-text-secondary); 
+    font-size: 20px;
+    margin-top: auto;
+    cursor: pointer;
+    padding: 10px;
+}
+.settings-icon:hover {
+    color: var(--color-accent-primary);
+}
+/* --- КОНЕЦ САЙДБАР --- */
+
+
+/* Основная Область Чата */
+.chat-main {
+    display: flex;
+    flex-grow: 1;
+}
+
+/* 1. Список Чатов (Левая Панель) */
+.chat-list-panel {
+    width: 350px;
+    background: var(--color-bg-panel);
+    border-right: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+}
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #333;
+}
+.panel-header h2 {
+    font-size: 20px;
+    font-weight: 500;
+}
+.new-chat-btn {
+    background-color: var(--color-accent-primary); 
+    color: var(--color-bg-deep);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.2s;
+}
+.new-chat-btn:hover {
+    background-color: #00A880;
+}
+.search-chat {
+    padding: 15px 20px;
+    border-bottom: 1px solid #333;
+}
+.search-chat input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background-color: #333;
+    color: var(--color-text-light);
+    outline: none;
+    transition: border-color 0.2s;
+}
+.search-chat input:focus {
+    border-color: var(--color-accent-primary);
+}
+/* Элемент Чата */
+.chat-list-scrollable {
+    overflow-y: auto;
+    flex-grow: 1;
+}
+.chat-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #333;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    position: relative;
+}
+.chat-item:hover {
+    background-color: #333;
+}
+.chat-item.active {
+    background-color: #333;
+    border-left: 3px solid var(--color-accent-primary); 
+    padding-left: 17px;
+}
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-right: 15px;
+    position: relative;
+}
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.active-status::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 12px;
+    height: 12px;
+    background-color: var(--color-status-online);
+    border-radius: 50%;
+    border: 2px solid var(--color-bg-panel);
+    box-shadow: 0 0 0 0 rgba(0, 209, 163, 0.7);
+    animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+    0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(0, 209, 163, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 209, 163, 0); }
+    100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(0, 209, 163, 0); }
+}
+.chat-info {
+    flex-grow: 1;
+    min-width: 0;
+}
+.chat-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 3px;
+}
+.user-name {
+    font-weight: bold;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.time {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+}
+.last-message {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.unread-count {
+    background-color: var(--color-accent-primary); 
+    color: var(--color-bg-deep);
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+/* 2. Окно Активного Чата (Правая Панель) */
+.chat-window-panel {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.window-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: var(--color-bg-panel);
+    border-bottom: 1px solid #333;
+}
+.header-user-info {
+    display: flex;
+    align-items: center;
+}
+.header-user-info .user-avatar {
+    margin-right: 15px;
+}
+.header-user-info h3 {
+    font-size: 18px;
+    margin-bottom: 2px;
+}
+.project-title {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+}
+.action-btn {
+    background: none;
+    border: none;
+    color: var(--color-text-secondary);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.2s;
+}
+.action-btn:hover {
+    color: var(--color-accent-primary); 
+}
+
+/* Сообщения */
+.messages-container {
+    flex-grow: 1;
+    padding: 30px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+.message {
+    display: flex;
+    margin-bottom: 15px;
+    max-width: 75%;
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInSlide 0.5s ease-out forwards;
+}
+.message.sent {
+    margin-left: auto; 
+    justify-content: flex-end;
+}
+.message.received {
+    margin-right: auto;
+}
+
+.msg-content {
+    padding: 10px 15px;
+    border-radius: 15px;
+    font-size: 15px;
+    position: relative;
+}
+
+.message.sent .msg-content {
+    background-color: var(--color-msg-sent); 
+    color: white;
+    border-bottom-right-radius: 5px; 
+}
+
+.message.received .msg-content {
+    background-color: var(--color-msg-received);
+    color: var(--color-text-light);
+    border-bottom-left-radius: 5px; 
+}
+
+.msg-time {
+    display: block;
+    text-align: right;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 5px;
+}
+
+/* Панель ввода */
+.input-panel {
+    display: flex;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: var(--color-bg-panel);
+    border-top: 1px solid #333;
+}
+.attach-button {
+    color: var(--color-text-secondary);
+    font-size: 20px;
+    margin-right: 15px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.attach-button:hover {
+    color: var(--color-accent-primary);
+}
+.input-panel input {
+    flex-grow: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    background-color: #333;
+    color: var(--color-text-light);
+    outline: none;
+    font-size: 16px;
+    transition: background-color 0.2s;
+}
+.input-panel input:focus {
+    background-color: #383838;
+}
+.send-button {
+    background-color: var(--color-accent-primary); 
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    margin-left: 15px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: transform 0.1s, background-color 0.2s;
+}
+.send-button:hover {
+    background-color: #00A880; 
+    transform: scale(1.05);
+}
+.send-button:active {
+    transform: scale(0.95);
+}
+
+/* Ключевая анимация для сообщений */
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+<body class="dark-minimal-theme">
+
+    <div class="chat-layout">
+        <aside class="sidebar">
+            <div class="logo">TS</div>
+            <nav>
+                <a href="index.html" class="nav-item"><i class="fas fa-home"></i></a>
+                <a href="marketplace.html" class="nav-item"><i class="fas fa-briefcase"></i></a>
+                <a href="dashboard.html" class="nav-item"><i class="fas fa-user-circle"></i></a>
+                <a href="education.html" class="nav-item"><i class="fas fa-graduation-cap"></i></a>
+                <a href="wallet.html" class="nav-item"><i class="fas fa-wallet"></i></a>
+                <a href="messages.html" class="nav-item active"><i class="fas fa-comments"></i> <span class="badge">3</span></a>
+            </nav>
+            <div class="settings-icon">
+                <i class="fas fa-cog"></i>
+            </div>
+        </aside>
+
+        <main class="chat-main">
+            <section class="chat-list-panel">
+                <header class="panel-header">
+                    <h2>📥 Все Сообщения</h2>
+                    <button class="new-chat-btn"><i class="fas fa-plus"></i></button>
+                </header>
+                
+                <div class="search-chat">
+                    <input type="text" placeholder="Поиск по контактам или проектам...">
+                </div>
+
+                <div class="chat-list-scrollable">
+                    <div class="chat-item active" data-chat-id="1" data-chat-name="Анна Власова (Client)">
+                        <div class="user-avatar active-status">
+                            <img src="https://24smi.org/public/media/celebrity/2021/07/05/hehlqw5gt59z-anna-khilkevich.jpg" alt="A">
+                        </div>
+                        <div class="chat-info">
+                            <div class="chat-meta">
+                                <span class="user-name">Анна Власова (Client)</span>
+                                <span class="time">14:35</span>
+                            </div>
+                            <p class="last-message">Отлично, я подтверждаю бюджет проекта...</p>
+                        </div>
+                    </div>
+
+                    <div class="chat-item" data-chat-id="2" data-chat-name="Максим Барисов. (Project Manager)">
+                        <div class="user-avatar">
+                            <img src="https://rg.ru/uploads/images/146/85/68/1.jpg" alt="M">
+                        </div>
+                        <div class="chat-info">
+                            <div class="chat-meta">
+                                <span class="user-name">Максим Барисов. (Project Manager)</span>
+                                <span class="time">Вчера</span>
+                            </div>
+                            <p class="last-message">Нам нужно обсудить новый бриф. **[3]**</p>
+                        </div>
+                        <div class="unread-count">3</div>
+                    </div>
+
+                    <div class="chat-item" data-chat-id="3" data-chat-name="Дмитрий Самолен. (Developer)">
+                        <div class="user-avatar">
+                            <img src="https://news.store.rambler.ru/img/3ecf043f74ad5d5c1769c8317d694de6?img-format=auto&img-1-resize=height:400,fit:max&img-2-filter=sharpen" alt="D">
+                        </div>
+                        <div class="chat-info">
+                            <div class="chat-meta">
+                                <span class="user-name">Дмитрий Самолен. (Developer)</span>
+                                <span class="time">09:00</span>
+                            </div>
+                            <p class="last-message">Файлы готовы. Проверьте в Git.</p>
+                        </div>
+                    </div>
+
+                    <div class="chat-item" data-chat-id="4" data-chat-name="Служба Поддержки">
+                        <div class="user-avatar"><img src="https://infostart.ru/upload/iblock/b9a/b9a33ba2173fcba8ac3844bb1b44d2e1.png" alt="S"></div>
+                        <div class="chat-info">
+                            <div class="chat-meta"><span class="user-name">Служба Поддержки</span><span class="time">13.01</span></div>
+                            <p class="last-message">Ваш запрос #457 обработан.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-item" data-chat-id="5" data-chat-name="Татьяна (HR)">
+                        <div class="user-avatar"><img src="https://img.freepik.com/premium-photo/woman-with-folder-that-says-she-is-holding_1153744-185126.jpg?semt=ais_hybrid&w=740&q=80" alt="T"></div>
+                        <div class="chat-info">
+                            <div class="chat-meta"><span class="user-name">Татьяна (HR)</span><span class="time">25.12</span></div>
+                            <p class="last-message">С наступающим!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chat-window-panel">
+                <header class="window-header">
+                    <div class="header-user-info">
+                        <div class="user-avatar active-status">
+                            <img src="https://24smi.org/public/media/celebrity/2021/07/05/hehlqw5gt59z-anna-khilkevich.jpg" alt="A" id="headerChatAvatar">
+                        </div>
+                        <div>
+                            <h3 id="headerChatName">Анна Власова (Client)</h3>
+                            <p class="project-title" id="headerChatProject">Проект: E-commerce Website</p>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <button class="action-btn"><i class="fas fa-ellipsis-v"></i></button>
+                    </div>
+                </header>
+
+                <div class="messages-container" id="messagesContainer">
+                    </div>
+
+                <div class="input-panel">
+                    <div class="attach-button"><i class="fas fa-paperclip"></i></div>
+                    <input type="text" id="messageInput" placeholder="Написать сообщение..." autofocus>
+                    <button id="sendButton" class="send-button"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const messagesContainer = document.getElementById('messagesContainer');
+        const messageInput = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+        const chatItems = document.querySelectorAll('.chat-item');
+        
+        // --- ГЛОБАЛЬНОЕ ХРАНИЛИЩЕ ПЕРЕПИСОК ---
+        const chatHistories = {
+            '1': [
+                { type: 'received', text: 'Здравствуйте! Мы готовы начать работу. У нас есть несколько вопросов по структуре навигации.', time: '14:28' },
+                { type: 'sent', text: 'Добрый день, Анна. Отлично! Прикрепите, пожалуйста, файлы с архитектурой сайта.', time: '14:30' },
+                { type: 'sent', text: 'Также, я подтверждаю получение Escrow-платежа за первый этап работ ($1600).', time: '14:31' },
+                { type: 'received', text: 'Отлично, я подтверждаю бюджет проекта **"E-commerce Website"**.', time: '14:35' },
+            ],
+            '2': [
+                { type: 'received', text: 'Привет! Бриф готов. Нам нужно обсудить новый дизайн интерфейса.', time: 'Вчера 18:00' },
+                { type: 'received', text: 'Жду твоего подтверждения.', time: 'Вчера 18:01' },
+            ],
+            '3': [
+                { type: 'received', text: 'Файлы готовы. Проверьте в Git. Ожидаю фидбэк до 12:00.', time: '09:00' },
+            ],
+            '4': [
+                { type: 'received', text: 'Ваш запрос #457 обработан. Проблема с доступом к Academy решена.', time: '13.01 10:00' },
+            ],
+            '5': [
+                { type: 'received', text: 'С наступающим! Желаем успехов в новом году!', time: '25.12 11:00' },
+            ],
+        };
+        
+        let activeChatId = '1';
+
+        // Функция для отрисовки сообщений
+        function renderMessages(messages) {
+            messagesContainer.innerHTML = '';
+            messages.forEach((msg, index) => {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message', msg.type);
+                messageDiv.style.animationDelay = `${index * 0.1}s`;
+
+                messageDiv.innerHTML = `
+                    <div class="msg-content">
+                        <p>${msg.text}</p>
+                        <span class="msg-time">${msg.time}</span>
+                    </div>
+                `;
+                messagesContainer.appendChild(messageDiv);
+            });
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        // Функция для сохранения и загрузки истории
+        function loadChatHistory(chatId) {
+            const history = chatHistories[chatId] || [];
+            renderMessages(history);
+            activeChatId = chatId;
+        }
+
+        function saveMessage(chatId, type, text, time) {
+            if (!chatHistories[chatId]) {
+                chatHistories[chatId] = [];
+            }
+            chatHistories[chatId].push({ type, text, time });
+        }
+        
+        // 1. Инициализация (загрузка первого чата)
+        if (messagesContainer) {
+            loadChatHistory(activeChatId);
+        }
+
+        // 2. Обработка отправки сообщения
+        function sendMessage() {
+            const text = messageInput.value.trim();
+
+            if (text === "") {
+                return;
+            }
+
+            const now = new Date();
+            const timeString = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            
+            // Сохраняем сообщение в хранилище
+            saveMessage(activeChatId, 'sent', text, timeString);
+
+            // Рендерим обновленную историю
+            renderMessages(chatHistories[activeChatId]);
+            
+            // Сбрасываем поле ввода
+            messageInput.value = '';
+
+            // Имитация ответа через 1 секунду
+            setTimeout(() => {
+                simulateResponse("Понял, работаю над этим! Спасибо за информацию.");
+            }, 1000);
+        }
+
+        // Имитация ответа собеседника
+        function simulateResponse(responseText) {
+            const now = new Date();
+            const timeString = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            
+            // Сохраняем ответ в хранилище
+            saveMessage(activeChatId, 'received', responseText, timeString);
+            
+            // Рендерим обновленную историю (с новым ответом)
+            renderMessages(chatHistories[activeChatId]);
+
+            // Обновляем "последнее сообщение" в списке чатов (имитация)
+            const activeChatItem = document.querySelector(`.chat-item[data-chat-id="${activeChatId}"]`);
+            if (activeChatItem) {
+                activeChatItem.querySelector('.last-message').textContent = responseText.substring(0, 30) + '...';
+                activeChatItem.querySelector('.time').textContent = timeString;
+            }
+        }
+
+        // Обработчики событий для отправки
+        if (sendButton) {
+            sendButton.addEventListener('click', sendMessage);
+        }
+
+        if (messageInput) {
+            messageInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+        }
+
+        // 3. Переключение активного чата (ФИНАЛЬНО ИСПРАВЛЕНО)
+        chatItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const newChatId = item.dataset.chatId;
+                const newChatName = item.dataset.chatName;
+
+                // 1. ПОЛУЧЕНИЕ ПУТИ К ФОТО ИЗ ЭЛЕМЕНТА СПИСКА
+                const avatarElementInList = item.querySelector('.user-avatar img');
+                let avatarSrc = avatarElementInList ? avatarElementInList.src : '';
+                
+                // Сброс всех активных статусов
+                chatItems.forEach(nav => nav.classList.remove('active'));
+                // Установка активного статуса на выбранный элемент
+                item.classList.add('active');
+                
+                // Загрузка истории
+                loadChatHistory(newChatId);
+                
+                // 2. ОБНОВЛЕНИЕ ЗАГОЛОВКА ОКНА ЧАТА:
+                
+                // Обновляем имя и проект
+                document.getElementById('headerChatName').textContent = newChatName;
+                document.getElementById('headerChatProject').textContent = `Проект: Chat ID ${newChatId}`;
+                
+                // 3. УСТАНОВКА ПРАВИЛЬНОГО ФОТО В ЗАГОЛОВОК
+                const headerAvatar = document.getElementById('headerChatAvatar');
+                if (headerAvatar) {
+                     headerAvatar.src = avatarSrc;
+                }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

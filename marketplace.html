@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace Проектов | TalentSphere</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<style>
+    /* Переменные для Темной Темы */
+:root {
+    --color-bg-main: #121212;
+    --color-bg-card: #1E1E1E;
+    --color-text-primary: #E0E0E0;
+    --color-text-secondary: #A0A0A0;
+    --color-accent-primary: #007BFF; /* Синий для CTA */
+    --color-accent-ai: #9B59B6; /* Фиолетовый для AI */
+    --color-success: #2ECC71;
+    --color-warning: #F1C40F;
+    --color-error: #E74C3C;
+    --color-border: #333333;
+    --font-family: 'Arial', sans-serif;
+}
+
+/* Общие Стили */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body.dark-mode {
+    background-color: var(--color-bg-main);
+    color: var(--color-text-primary);
+    font-family: var(--font-family);
+    line-height: 1.6;
+}
+
+.marketplace-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar (Повторяется из dashboard.css, можно вынести в общий файл) */
+.sidebar {
+    width: 280px;
+    background-color: var(--color-bg-card);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--color-border);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--color-accent-primary);
+    margin-bottom: 40px;
+}
+
+.sidebar nav {
+    flex-grow: 1;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 8px;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-item i {
+    margin-right: 15px;
+    font-size: 18px;
+}
+
+.nav-item:hover, .nav-item.active {
+    background-color: rgba(0, 123, 255, 0.1); /* Light blue background for active/hover */
+    color: var(--color-text-primary);
+}
+
+.nav-item.active {
+    border-left: 4px solid var(--color-accent-primary);
+    padding-left: 11px; /* Adjust padding due to border */
+}
+
+.badge {
+    margin-left: auto;
+    background-color: var(--color-error);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+/* Профиль в Сайдбаре */
+.profile-summary {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-top: 1px solid var(--color-border);
+    margin-top: 20px;
+}
+
+.profile-summary img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+.level-badge {
+    margin-left: auto;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    background-color: var(--color-warning);
+    color: #333;
+}
+.level-badge.expert {
+    background-color: #FFD700; /* Gold */
+    color: #121212;
+}
+
+/* Основной Контент */
+.content {
+    flex-grow: 1;
+    padding: 30px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+.search-bar {
+    display: flex;
+    width: 400px;
+    background-color: var(--color-bg-card);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+}
+
+.search-bar input {
+    flex-grow: 1;
+    border: none;
+    padding: 12px 15px;
+    background-color: transparent;
+    color: var(--color-text-primary);
+    font-size: 16px;
+    outline: none;
+}
+.search-bar input::placeholder {
+    color: var(--color-text-secondary);
+}
+
+.search-bar button {
+    background-color: var(--color-accent-primary);
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.search-bar button:hover {
+    background-color: #0056b3;
+}
+
+/* Основная Сетка Контента (Фильтры + Проекты) */
+.main-content-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr; /* Фильтры 280px, Проекты остальное */
+    gap: 30px;
+}
+
+/* Секция Фильтров */
+.filters-section {
+    background-color: var(--color-bg-card);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+}
+
+.filters-section h2 {
+    font-size: 20px;
+    margin-bottom: 25px;
+    color: var(--color-text-primary);
+}
+.filters-section h2 i {
+    margin-right: 10px;
+    color: var(--color-accent-primary);
+}
+
+.filter-group {
+    margin-bottom: 25px;
+}
+
+.filter-group h3 {
+    font-size: 16px;
+    color: var(--color-text-primary);
+    margin-bottom: 15px;
+}
+
+.filter-group label {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--color-text-secondary);
+}
+.filter-group label:hover {
+    color: var(--color-text-primary);
+}
+
+.filter-group input[type="checkbox"],
+.filter-group input[type="radio"] {
+    margin-right: 10px;
+    accent-color: var(--color-accent-primary); /* Цвет чекбоксов/радиокнопок */
+}
+
+.filter-group select,
+.filter-group input[type="date"] {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #2a2a2a;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    color: var(--color-text-primary);
+    font-size: 14px;
+    appearance: none; /* Убирает дефолтный стиль стрелки для select */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+.filter-group select option {
+    background-color: #2a2a2a; /* Фон опций в выпадающем списке */
+    color: var(--color-text-primary);
+}
+
+
+.apply-filters-button, .reset-filters-button {
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+
+.apply-filters-button {
+    background-color: var(--color-accent-primary);
+    color: white;
+}
+.apply-filters-button:hover {
+    background-color: #0056b3;
+}
+
+.reset-filters-button {
+    background-color: transparent;
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+}
+.reset-filters-button:hover {
+    background-color: #2a2a2a;
+    color: var(--color-text-primary);
+}
+
+
+/* Секция Проектов */
+.projects-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.projects-header h2 {
+    font-size: 22px;
+}
+
+.sort-by span {
+    color: var(--color-text-secondary);
+    margin-right: 10px;
+    font-size: 14px;
+}
+.sort-by select {
+    padding: 8px 12px;
+    background-color: #2a2a2a;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    color: var(--color-text-primary);
+    font-size: 14px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+.project-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); /* Адаптивная сетка */
+    gap: 20px;
+}
+
+.project-card {
+    background-color: var(--color-bg-card);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.project-card.ai-recommended {
+    border-color: var(--color-accent-ai);
+    box-shadow: 0 0 15px rgba(155, 89, 182, 0.3);
+    background-color: rgba(155, 89, 182, 0.1);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.card-header h3 {
+    font-size: 18px;
+    margin-right: 10px;
+    color: var(--color-text-primary);
+}
+.card-header h3 i {
+    color: var(--color-accent-ai);
+    margin-right: 8px;
+}
+
+.budget {
+    font-weight: bold;
+    color: var(--color-success);
+    font-size: 15px;
+    flex-shrink: 0; /* Не сжимать бюджет */
+}
+
+.description {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    margin-bottom: 15px;
+    flex-grow: 1; /* Позволяет описанию занимать доступное место */
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.skills span {
+    background-color: #2a2a2a;
+    color: var(--color-accent-primary);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto; /* Прижимает футер к низу карточки */
+}
+
+.posted-by {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+}
+
+.view-project-button {
+    background-color: var(--color-accent-primary);
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+.view-project-button:hover {
+    background-color: #0056b3;
+}
+
+
+/* Пагинация */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px;
+    gap: 10px;
+}
+
+.page-link {
+    background-color: var(--color-bg-card);
+    color: var(--color-text-secondary);
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+    border: 1px solid var(--color-border);
+}
+
+.page-link:hover:not(.active):not(.disabled) {
+    background-color: #2a2a2a;
+    color: var(--color-text-primary);
+}
+
+.page-link.active {
+    background-color: var(--color-accent-primary);
+    color: white;
+    border-color: var(--color-accent-primary);
+    pointer-events: none; /* Не кликабельна */
+}
+
+.page-link.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+</style>
+<body class="dark-mode">
+
+    <div class="marketplace-layout">
+        <aside class="sidebar">
+            <div class="logo">TalentSphere</div>
+            <nav>
+                <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Главная</a>
+                <a href="marketplace.html" class="nav-item active"><i class="fas fa-briefcase"></i> Marketplace</a>
+                <a href="dashboard.html" class="nav-item"><i class="fas fa-user-circle"></i> Профиль</a>
+                <a href="education.html" class="nav-item"><i class="fas fa-graduation-cap"></i> Обучение</a>
+                <a href="wallet.html" class="nav-item"><i class="fas fa-wallet"></i> Кошелек</a>
+                <a href="messages.html" class="nav-item"><i class="fas fa-comments"></i> Сообщения <span class="badge">3</span></a>
+            </nav>
+            <div class="profile-summary">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqri8vUgnz0kJPbfhU0ChCE3qSwso2h3QIqw&s" alt="Аватар">
+                <p>Alex Tomsan.</p>
+                <div class="level-badge expert">👑 Expert</div>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="header">
+                <h1>💼 Marketplace Проектов</h1>
+                <div class="search-bar">
+                    <input type="text" placeholder="Искать проекты, навыки, компании...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+            </header>
+            
+            <div class="main-content-grid">
+                <div class="filters-section">
+                    <h2><i class="fas fa-filter"></i> Фильтры</h2>
+                    <div class="filter-group">
+                        <h3>Категории</h3>
+                        <label><input type="checkbox" name="category" value="development"> Разработка</label>
+                        <label><input type="checkbox" name="category" value="design"> Дизайн</label>
+                        <label><input type="checkbox" name="category" value="marketing"> Маркетинг</label>
+                        <label><input type="checkbox" name="category" value="writing"> Копирайтинг</label>
+                        <label><input type="checkbox" name="category" value="qa"> QA & Тестирование</label>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Бюджет</h3>
+                        <select>
+                            <option value="">Любой</option>
+                            <option value="500">$100 - $500</option>
+                            <option value="2000">$500 - $2,000</option>
+                            <option value="5000">$2,000 - $5,000</option>
+                            <option value="10000">$5,000 - $10,000+</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Тип Оплаты</h3>
+                        <label><input type="radio" name="payment_type" value="fixed" checked> Фиксированная цена</label>
+                        <label><input type="radio" name="payment_type" value="hourly"> Почасовая</label>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Сроки</h3>
+                        <input type="date">
+                    </div>
+                    <button class="apply-filters-button">Применить Фильтры</button>
+                    <button class="reset-filters-button">Сбросить</button>
+                </div>
+
+                <div class="projects-section">
+                    <div class="projects-header">
+                        <h2>Найденные Проекты (124)</h2>
+                        <div class="sort-by">
+                            <span>Сортировать по:</span>
+                            <select>
+                                <option value="newest">Новые</option>
+                                <option value="budget-high">Бюджет (высший)</option>
+                                <option value="budget-low">Бюджет (низший)</option>
+                                <option value="deadline">Срок</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="project-cards-grid">
+                        <div class="project-card ai-recommended">
+                            <div class="card-header">
+                                <h3><i class="fas fa-brain"></i> AI Рекомендация: SaaS CRM для малого бизнеса</h3>
+                                <span class="budget">$7,500 - $10,000</span>
+                            </div>
+                            <p class="description">Разработка полноценной SaaS CRM-системы с функциями управления клиентами, сделками и отчетностью. Нужен опыт в Node.js, React, PostgreSQL.</p>
+                            <div class="skills">
+                                <span>#React</span><span>#Node.js</span><span>#SaaS</span><span>#CRM</span>
+                            </div>
+                            <div class="card-footer">
+                                <span class="posted-by">Заказчик: GlobalTech Solutions</span>
+                                <a href="#" class="view-project-button">Подробнее & Откликнуться</a>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="card-header">
+                                <h3>Лендинг для стартапа в сфере EdTech</h3>
+                                <span class="budget">$1,500</span>
+                            </div>
+                            <p class="description">Необходимо создать современный и адаптивный лендинг для нового образовательного проекта. Опыт с Webflow или Tilda приветствуется.</p>
+                            <div class="skills">
+                                <span>#Webflow</span><span>#UI/UX</span><span>#LandingPage</span>
+                            </div>
+                            <div class="card-footer">
+                                <span class="posted-by">Заказчик: Edutainment Inc.</span>
+                                <a href="#" class="view-project-button">Подробнее & Откликнуться</a>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="card-header">
+                                <h3>Разработка мобильного приложения для доставки еды</h3>
+                                <span class="budget">$5,000 - $7,000</span>
+                            </div>
+                            <p class="description">Требуется команда или опытный фрилансер для создания iOS/Android приложения с функционалом заказа, оплаты и отслеживания доставки.</p>
+                            <div class="skills">
+                                <span>#ReactNative</span><span>#Firebase</span><span>#MobileDev</span>
+                            </div>
+                            <div class="card-footer">
+                                <span class="posted-by">Заказчик: Foodie Express</span>
+                                <a href="#" class="view-project-button">Подробнее & Откликнуться</a>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="card-header">
+                                <h3>Копирайтинг для блога (ИТ-тематика)</h3>
+                                <span class="budget">$50/статья (почасовая)</span>
+                            </div>
+                            <p class="description">Написание экспертных статей для корпоративного блога по темам: AI, Big Data, Cloud Computing. Требуются глубокие знания и умение простым языком объяснять сложное.</p>
+                            <div class="skills">
+                                <span>#Copywriting</span><span>#IT</span><span>#ContentMarketing</span>
+                            </div>
+                            <div class="card-footer">
+                                <span class="posted-by">Заказчик: TechInsights</span>
+                                <a href="#" class="view-project-button">Подробнее & Откликнуться</a>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="card-header">
+                                <h3>UX/UI аудит существующего веб-приложения</h3>
+                                <span class="budget">$800 - $1,200</span>
+                            </div>
+                            <p class="description">Проведение комплексного UX/UI аудита нашего текущего веб-приложения для выявления проблем и предложения улучшений. Опыт с инструментами аналитики.</p>
+                            <div class="skills">
+                                <span>#UXAudit</span><span>#UIImprovement</span><span>#Figma</span>
+                            </div>
+                            <div class="card-footer">
+                                <span class="posted-by">Заказчик: Innovate Solutions</span>
+                                <a href="#" class="view-project-button">Подробнее & Откликнуться</a>
+                            </div>
+                        </div>
+
+                         <div class="project-card">
+                            <div class="card-header">
+                                <h3>Создание анимационного ролика для стартапа</h3>
+                                <span class="budget">$2,000 - $3,000</span>
+                            </div>
+                            <p class="description">Необходим 60-секундный анимационный видеоролик для презентации продукта. Требуется креативность и опыт работы с After Effects или аналогичным ПО.</p>
+                            <div class="skills">
+                                <span>#Animation</span><span>#VideoEditing</span><span>#MotionGraphics</span>
+                            </div>
+                            <div class="card-footer">
+                                <span class="posted-by">Заказчик: Visual Dreams</span>
+                                <a href="#" class="view-project-button">Подробнее & Откликнуться</a>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="pagination">
+                        <a href="#" class="page-link disabled">Предыдущая</a>
+                        <a href="#" class="page-link active">1</a>
+                        <a href="#" class="page-link">2</a>
+                        <a href="#" class="page-link">3</a>
+                        <a href="#" class="page-link">Следующая</a>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    // Базовый скрипт для обработки навигации (как в dashboard.js)
+    const navItems = document.querySelectorAll('.sidebar .nav-item');
+    navItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            // В реальном приложении здесь будет логика роутинга Next.js
+            console.log(`Навигация: ${item.textContent.trim()} нажата.`);
+            // Для демонстрации статического активного класса
+            navItems.forEach(nav => nav.classList.remove('active'));
+            item.classList.add('active');
+        });
+    });
+
+    // Функция для применения фильтров (имитация)
+    const applyFiltersButton = document.querySelector('.apply-filters-button');
+    if (applyFiltersButton) {
+        applyFiltersButton.addEventListener('click', () => {
+            const categories = Array.from(document.querySelectorAll('input[name="category"]:checked')).map(cb => cb.value);
+            const budget = document.querySelector('select').value;
+            const paymentType = document.querySelector('input[name="payment_type"]:checked')?.value;
+            const deadline = document.querySelector('input[type="date"]').value;
+
+            alert(`Применены фильтры:\nКатегории: ${categories.join(', ')}\nБюджет: ${budget}\nТип оплаты: ${paymentType}\nСрок: ${deadline}`);
+            // Здесь в реальном приложении будет запрос к бэкенду
+        });
+    }
+
+    // Функция для сброса фильтров
+    const resetFiltersButton = document.querySelector('.reset-filters-button');
+    if (resetFiltersButton) {
+        resetFiltersButton.addEventListener('click', () => {
+            document.querySelectorAll('input[name="category"]').forEach(cb => cb.checked = false);
+            document.querySelector('select').value = '';
+            document.querySelector('input[name="payment_type"][value="fixed"]').checked = true; // По умолчанию
+            document.querySelector('input[type="date"]').value = '';
+            alert('Фильтры сброшены!');
+            // Здесь можно перезагрузить список проектов
+        });
+    }
+
+    // Имитация поиска
+    const searchButton = document.querySelector('.search-bar button');
+    const searchInput = document.querySelector('.search-bar input');
+    if (searchButton && searchInput) {
+        searchButton.addEventListener('click', () => {
+            alert(`Поиск по запросу: "${searchInput.value}"`);
+        });
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                alert(`Поиск по запросу: "${searchInput.value}"`);
+            }
+        });
+    }
+
+    // Имитация сортировки
+    const sortBySelect = document.querySelector('.sort-by select');
+    if (sortBySelect) {
+        sortBySelect.addEventListener('change', () => {
+            alert(`Сортировка по: ${sortBySelect.options[sortBySelect.selectedIndex].text}`);
+            // Здесь будет логика пересортировки проектов или новый запрос к API
+        });
+    }
+
+    // Обработчик для кнопок "Подробнее & Откликнуться"
+    document.querySelectorAll('.view-project-button').forEach(button => {
+        button.addEventListener('click', (e) => {
+            e.preventDefault();
+            const projectName = e.target.closest('.project-card').querySelector('.card-header h3').textContent.trim();
+            alert(`Переход к деталям проекта: "${projectName}"`);
+            // В реальном приложении: window.location.href = '/projects/ID_проекта';
+        });
+    });
+
+    // Обработчики пагинации (имитация)
+    document.querySelectorAll('.pagination .page-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (!link.classList.contains('disabled') && !link.classList.contains('active')) {
+                alert(`Переход на страницу: ${link.textContent.trim()}`);
+                // Здесь будет логика загрузки новой страницы проектов
+                document.querySelectorAll('.pagination .page-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            }
+        });
+    });
+});
+    </script>
+</body>
+</html>
